@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Semantic Hiring Intelligence</title>
+    <meta name="description" content="Enterprise-grade semantic hiring and vector-based candidate matching system.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for Skills Radar -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i data-lucide="hexagon" class="brand-icon"></i>
+                <span>AURA</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-item" id="nav-dashboard"><i data-lucide="layout-dashboard"></i> <span>Dashboard</span></a>
+                <a href="#" class="nav-item active" id="nav-candidates"><i data-lucide="users"></i> <span>Candidates</span></a>
+                <a href="#" class="nav-item" id="nav-overview"><i data-lucide="book-open"></i> <span>Overview</span></a>
+                <a href="#" class="nav-item"><i data-lucide="briefcase"></i> <span>Job Models</span></a>
+                <a href="#" class="nav-item"><i data-lucide="bar-chart-3"></i> <span>Analytics</span></a>
+                <a href="#" class="nav-item" id="nav-bias"><i data-lucide="shield-check"></i> <span>Bias Auditing</span></a>
+                <a href="#" class="nav-item"><i data-lucide="settings"></i> <span>Settings</span></a>
+            </div>
+            <div class="user-profile-sm">
+                <div class="avatar">H</div>
+                <div class="user-info">
+                    <span class="name">Hiring Manager</span>
+                    <span class="role">AI Engineering</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Semantic Search (e.g. 'Led ML team in hyper-growth startup')...">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn"><i data-lucide="bell"></i></button>
+                    <button class="btn-primary">Create Requisition</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-layout" id="dashboard-view">
+                <!-- Header Stats -->
+                <div class="page-header">
+                    <div>
+                        <h1>Senior AI Architect</h1>
+                        <p class="subtitle">Req #1042 • Engineering • Remote • High Priority</p>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <span class="stat-label">Total Analyzed</span>
+                            <span class="stat-value">1,402</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Top Matches (>90%)</span>
+                            <span class="stat-value highlight">24</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Bias Score</span>
+                            <span class="stat-value safe">A+ <i data-lucide="check-circle-2"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Column Layout -->
+                <div class="split-view">
+                    <!-- Left: Candidate List -->
+                    <div class="candidate-list-container">
+                        <div class="list-header">
+                            <h3>Hybrid Rank</h3>
+                            <div class="filters">
+                                <button class="filter-btn active">Highest Match</button>
+                                <button class="filter-btn">Recent</button>
+                                <button class="filter-btn"><i data-lucide="filter"></i></button>
+                            </div>
+                        </div>
+                        <div class="candidate-list" id="candidate-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Candidate Detail -->
+                    <div class="candidate-detail-container" id="candidate-detail">
+                        <div class="empty-state">
+                            <i data-lucide="user-search"></i>
+                            <p>Select a candidate to view semantic profile</p>
+                        </div>
+                        <!-- Profile Content injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bias Auditing Dashboard (Hidden by default) -->
+            <div class="dashboard-layout" id="bias-view" style="display: none;">
+                <div class="page-header">
+                    <div>
+                        <h1>Algorithmic Bias Audit</h1>
+                        <p class="subtitle">Continuous Fairness Monitoring & PII Anonymization</p>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <!-- Fairness Metrics -->
+                    <div style="background: var(--bg-surface); padding: 24px; border-radius: 16px; border: 1px solid var(--border-color);">
+                        <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 8px;"><i data-lucide="scale"></i> Demographic Parity</h3>
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                                    <span>Gender Neutrality Score</span>
+                                    <span style="color: var(--accent-success);">98.5%</span>
+                                </div>
+                                <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px;">
+                                    <div style="width: 98.5%; height: 100%; background: var(--accent-success); border-radius: 3px;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                                    <span>Age Agnostic Score</span>
+                                    <span style="color: var(--accent-success);">99.1%</span>
+                                </div>
+                                <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px;">
+                                    <div style="width: 99.1%; height: 100%; background: var(--accent-success); border-radius: 3px;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                                    <span>Academic Institution Blindness</span>
+                                    <span style="color: var(--accent-success);">100%</span>
+                                </div>
+                                <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px;">
+                                    <div style="width: 100%; height: 100%; background: var(--accent-success); border-radius: 3px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Anonymization Engine -->
+                    <div style="background: var(--bg-surface); padding: 24px; border-radius: 16px; border: 1px solid var(--border-color);">
+                        <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 8px;"><i data-lucide="eye-off"></i> Live Anonymization Pipeline</h3>
+                        <div style="font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">
+                            The Aura pipeline strips all personally identifiable information (PII) before vector embedding and LLM parsing. Only skills and experience context enter the semantic space.
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 8px; font-family: monospace; font-size: 12px; color: var(--text-dark);">
+                            <span style="color: #f87171; text-decoration: line-through;">Elena Rodriguez</span> -> [CANDIDATE_1442]<br><br>
+                            <span style="color: #f87171; text-decoration: line-through;">Stanford University</span> -> [ACADEMIC_TIER_1]<br><br>
+                            <span style="color: #f87171; text-decoration: line-through;">Graduated 2012</span> -> [EXPERIENCE_10+_YEARS]
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-layout" id="overview-view" style="display: none;">
+                <div class="page-header">
+                    <div>
+                        <h1>Semantic Hiring Overview</h1>
+                        <p class="subtitle">From vector embedding to LLM reasoning, the system matches candidates by capability, not keywords.</p>
+                    </div>
+                </div>
+
+                <div class="overview-panel">
+                    <div class="overview-section">
+                        <h2>What is Semantic Hiring?</h2>
+                        <p>Semantic hiring uses artificial intelligence to match job candidates with positions by understanding the true meaning behind skills, experience, and job requirements—not just keyword matching. The system employs vector embeddings to convert resumes and job descriptions into numerical representations that capture semantic meaning, combined with large language model reasoning to evaluate fit comprehensively.</p>
+                    </div>
+
+                    <div class="overview-cards">
+                        <div class="overview-card">
+                            <h3>Vector Embeddings</h3>
+                            <p>Convert text to numerical vectors capturing meaning.</p>
+                            <span>Technology: Neural networks</span>
+                        </div>
+                        <div class="overview-card">
+                            <h3>LLM Reasoning Engine</h3>
+                            <p>Evaluate candidate-job alignment and generate explanations.</p>
+                            <span>Technology: Large language models</span>
+                        </div>
+                        <div class="overview-card">
+                            <h3>Semantic Search</h3>
+                            <p>Find relevant candidates beyond keywords using similarity metrics.</p>
+                            <span>Outputs: Relevance ranking</span>
+                        </div>
+                        <div class="overview-card">
+                            <h3>Integration Layer</h3>
+                            <p>Connect with existing HR systems through APIs and connectors.</p>
+                            <span>Benefit: Fast adoption</span>
+                        </div>
+                    </div>
+
+                    <div class="overview-section">
+                        <h2>Recruitment Challenges Today</h2>
+                        <ul class="overview-list">
+                            <li>High false negatives from keyword-only matching.</li>
+                            <li>Manual resume review consumes 40%+ of recruiting time.</li>
+                            <li>Different skill descriptions create inconsistent matching.</li>
+                            <li>Surface-level systems can perpetuate bias in hiring decisions.</li>
+                        </ul>
+                    </div>
+
+                    <div class="overview-section">
+                        <h2>Three-Stage Solution Architecture</h2>
+                        <div class="overview-grid">
+                            <div class="overview-card">
+                                <h4>Stage 1: Data Preparation</h4>
+                                <p>Normalize resume and job data, standardize formats, and enrich with taxonomy labels.</p>
+                            </div>
+                            <div class="overview-card">
+                                <h4>Stage 2: Embedding &amp; Ranking</h4>
+                                <p>Generate vector embeddings and calculate semantic similarity for top candidate ranking.</p>
+                            </div>
+                            <div class="overview-card">
+                                <h4>Stage 3: LLM Reasoning</h4>
+                                <p>Use LLMs to provide gap analysis, transferable skills assessment, and match explanations.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-section">
+                        <h2>Business Impact</h2>
+                        <div class="overview-table-wrapper">
+                            <table class="overview-table">
+                                <thead>
+                                    <tr><th>Metric</th><th>Current State</th><th>With Semantic System</th><th>Improvement</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Time-to-hire</td><td>35-45 days</td><td>18-22 days</td><td>50% reduction</td></tr>
+                                    <tr><td>Quality-of-hire</td><td>65% retention</td><td>82% retention</td><td>+17%</td></tr>
+                                    <tr><td>Recruiter productivity</td><td>8 placements/mo</td><td>15 placements/mo</td><td>88% increase</td></tr>
+                                    <tr><td>Cost-per-hire</td><td>$4,500</td><td>$2,100</td><td>53% savings</td></tr>
+                                    <tr><td>Diversity hires</td><td>12%</td><td>22%+</td><td>83% improvement</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="overview-section">
+                        <h2>Implementation Roadmap</h2>
+                        <ul class="overview-list">
+                            <li><strong>Phase 1 (Weeks 1-4):</strong> Integrate ATS and prepare 5,000+ resumes and 100+ job descriptions.</li>
+                            <li><strong>Phase 2 (Weeks 5-8):</strong> Pilot with high-volume teams and train recruiters.</li>
+                            <li><strong>Phase 3 (Weeks 9-12):</strong> Monitor performance, gather feedback, and optimize models.</li>
+                        </ul>
+                        <p>Focus areas include data quality, continuous evaluation, bias monitoring, and recruiter change management.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="mock_data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
